@@ -22,8 +22,11 @@
 
   $order_date = $_POST['order_date'];
 
-  $sql = "select order_.order_id, customer_id, staff_id, product_id, order_product_quantity, order_total_price, order_payment_method, order_date from order_ JOIN order_items ON order_items.order_id = order_.order_id WHERE order_date = '$order_date'";
-  $data = mysqli_query($conn, $sql);
+  $sql = "select order_.order_id, customer_id, staff_id, product_id, order_product_quantity, order_total_price, order_payment_method, order_date from order_ JOIN order_items ON order_items.order_id = order_.order_id WHERE order_date = ?";
+  $stmt = mysqli_prepare($conn, $sql);
+  mysqli_stmt_bind_param($stmt, "s", $order_date);
+  mysqli_stmt_execute($stmt);
+  $data = mysqli_stmt_get_result($stmt);
   while ($info = mysqli_fetch_array($data)) {
   ?>
     <tr>

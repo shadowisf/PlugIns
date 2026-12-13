@@ -23,16 +23,21 @@
         $street = $_POST['street'];
 
         // Insert data into the customer table
-        $c_sql = "INSERT INTO customer (customer_name) VALUES ('$customer_name')";
-        if (mysqli_query($conn, $c_sql)) {
+        $c_sql = "INSERT INTO customer (customer_name) VALUES (?)";
+        $c_stmt = mysqli_prepare($conn, $c_sql);
+        mysqli_stmt_bind_param($c_stmt, "s", $customer_name);
+        if (mysqli_stmt_execute($c_stmt)) {
             $customer_id = mysqli_insert_id($conn);
 
             // Insert data into address, email, contact number
-            $a_sql = "INSERT INTO address (customer_id, emirate_id, area, street) VALUES ($customer_id, $emirate_id, '$area', '$street')";
-            $e_sql = "INSERT INTO email (customer_id, email_address) VALUES ($customer_id, '$email_address')";
-            $n_sql = "INSERT INTO contact_number (customer_id, contact_number) VALUES ($customer_id, '$contact_number')";
-            
-            mysqli_query($conn, $a_sql) && mysqli_query($conn, $e_sql) && mysqli_query($conn, $n_sql);
+            $a_stmt = mysqli_prepare($conn, "INSERT INTO address (customer_id, emirate_id, area, street) VALUES (?, ?, ?, ?)");
+            mysqli_stmt_bind_param($a_stmt, "isss", $customer_id, $emirate_id, $area, $street);
+            $e_stmt = mysqli_prepare($conn, "INSERT INTO email (customer_id, email_address) VALUES (?, ?)");
+            mysqli_stmt_bind_param($e_stmt, "is", $customer_id, $email_address);
+            $n_stmt = mysqli_prepare($conn, "INSERT INTO contact_number (customer_id, contact_number) VALUES (?, ?)");
+            mysqli_stmt_bind_param($n_stmt, "is", $customer_id, $contact_number);
+
+            mysqli_stmt_execute($a_stmt) && mysqli_stmt_execute($e_stmt) && mysqli_stmt_execute($n_stmt);
 
             echo "<h3>CUSTOMER ADDED SUCCESSFULLY</h3>";
             echo nl2br("\n Full Name: $customer_name\n Email Address: $email_address\n Contact Number: $contact_number\n Emirate: $emirate_id\n Area: $area\n Street: $street");
