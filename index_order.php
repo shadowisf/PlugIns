@@ -25,7 +25,7 @@
                 mysqli_stmt_bind_result($stmt, $customer_id, $customer_name);
 
                 while (mysqli_stmt_fetch($stmt)) {
-                    echo "<option value=\"$customer_id\">$customer_name</option>";
+                    echo "<option value=\"" . htmlspecialchars($customer_id) . "\">" . htmlspecialchars($customer_name) . "</option>";
                 }
 
                 mysqli_stmt_close($stmt);
@@ -45,7 +45,7 @@
                     mysqli_stmt_bind_result($stmt, $staff_id, $staff_name);
 
                     while (mysqli_stmt_fetch($stmt)) {
-                        echo "<option value=\"$staff_id\">$staff_name</option>";
+                        echo "<option value=\"" . htmlspecialchars($staff_id) . "\">" . htmlspecialchars($staff_name) . "</option>";
                     }
 
                     mysqli_stmt_close($stmt);
@@ -64,7 +64,7 @@
                     mysqli_stmt_bind_result($stmt, $product_id, $product_name, $product_price);
 
                     while (mysqli_stmt_fetch($stmt)) {
-                        echo "<option value=\"$product_id\">$product_name - $product_price</option>";
+                        echo "<option value=\"" . htmlspecialchars($product_id) . "\">" . htmlspecialchars("$product_name - $product_price") . "</option>";
                     }
 
                     mysqli_stmt_close($stmt);

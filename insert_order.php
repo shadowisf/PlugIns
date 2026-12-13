@@ -38,10 +38,10 @@
             mysqli_stmt_execute($oi_stmt);
 
             echo "<h3>ORDER PLACED SUCCESSFULLY</h3>";
-            echo nl2br("\n Customer ID: $customer_id\n Staff ID: $staff_id\n Product ID: $product_id\n Product Quantity: $order_product_quantity\n Order Total: $order_total_price\n Payment Method: $order_payment_method\n Order Date: $order_date");
+            echo nl2br(htmlspecialchars("\n Customer ID: $customer_id\n Staff ID: $staff_id\n Product ID: $product_id\n Product Quantity: $order_product_quantity\n Order Total: $order_total_price\n Payment Method: $order_payment_method\n Order Date: $order_date"));
         } else {
             echo "ERROR. "
-                . mysqli_error($conn);
+                . htmlspecialchars(mysqli_error($conn));
         }
 
         // Close connection

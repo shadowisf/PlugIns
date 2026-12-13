@@ -40,10 +40,10 @@
             mysqli_stmt_execute($a_stmt) && mysqli_stmt_execute($e_stmt) && mysqli_stmt_execute($n_stmt);
 
             echo "<h3>CUSTOMER ADDED SUCCESSFULLY</h3>";
-            echo nl2br("\n Full Name: $customer_name\n Email Address: $email_address\n Contact Number: $contact_number\n Emirate: $emirate_id\n Area: $area\n Street: $street");
+            echo nl2br(htmlspecialchars("\n Full Name: $customer_name\n Email Address: $email_address\n Contact Number: $contact_number\n Emirate: $emirate_id\n Area: $area\n Street: $street"));
         } else {
             echo "ERROR. "
-                . mysqli_error($conn);
+                . htmlspecialchars(mysqli_error($conn));
         }
 
         // Close connection

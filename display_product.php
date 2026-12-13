@@ -32,12 +32,12 @@
     while ($n_info = mysqli_fetch_array($n_data)) {
   ?>
       <tr>
-        <td> <?php echo  $n_info['product_id']; ?> </td>
-        <td> <?php echo  $n_info['product_name'];   ?> </td>
-        <td> <?php echo  $n_info['product_category'];    ?> </td>
-        <td> <?php echo  $n_info['product_price'];   ?> </td>
-        <td> <?php echo $n_info['product_stock_quantity'];    ?> </td>
-        <td> <?php echo $n_info['product_availability'];    ?> </td>
+        <td> <?php echo htmlspecialchars((string) $n_info['product_id']); ?> </td>
+        <td> <?php echo htmlspecialchars((string) $n_info['product_name']);   ?> </td>
+        <td> <?php echo htmlspecialchars((string) $n_info['product_category']);    ?> </td>
+        <td> <?php echo htmlspecialchars((string) $n_info['product_price']);   ?> </td>
+        <td> <?php echo htmlspecialchars((string) $n_info['product_stock_quantity']);    ?> </td>
+        <td> <?php echo htmlspecialchars((string) $n_info['product_availability']);    ?> </td>
       </tr>
     <?php
     }
@@ -53,12 +53,12 @@
     while ($c_info = mysqli_fetch_array($c_data)) {
     ?>
       <tr>
-        <td> <?php echo  $c_info['product_id']; ?> </td>
-        <td> <?php echo  $c_info['product_name'];   ?> </td>
-        <td> <?php echo  $c_info['product_category'];    ?> </td>
-        <td> <?php echo  $c_info['product_price'];   ?> </td>
-        <td> <?php echo $c_info['product_stock_quantity'];    ?> </td>
-        <td> <?php echo $c_info['product_availability'];    ?> </td>
+        <td> <?php echo htmlspecialchars((string) $c_info['product_id']); ?> </td>
+        <td> <?php echo htmlspecialchars((string) $c_info['product_name']);   ?> </td>
+        <td> <?php echo htmlspecialchars((string) $c_info['product_category']);    ?> </td>
+        <td> <?php echo htmlspecialchars((string) $c_info['product_price']);   ?> </td>
+        <td> <?php echo htmlspecialchars((string) $c_info['product_stock_quantity']);    ?> </td>
+        <td> <?php echo htmlspecialchars((string) $c_info['product_availability']);    ?> </td>
       </tr>
   <?php
     }

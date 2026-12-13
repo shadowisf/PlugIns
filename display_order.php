@@ -30,14 +30,14 @@
   while ($info = mysqli_fetch_array($data)) {
   ?>
     <tr>
-      <td> <?php echo  $info['order_id']; ?> </td>
-      <td> <?php echo  $info['customer_id'];   ?> </td>
-      <td> <?php echo  $info['staff_id'];    ?> </td>
-      <td> <?php echo  $info['product_id'];   ?> </td>
-      <td> <?php echo $info['order_product_quantity'];    ?> </td>
-      <td> <?php echo $info['order_total_price'];    ?> </td>
-      <td> <?php echo $info['order_payment_method'];    ?> </td>
-      <td> <?php echo $info['order_date'];    ?> </td>
+      <td> <?php echo htmlspecialchars((string) $info['order_id']); ?> </td>
+      <td> <?php echo htmlspecialchars((string) $info['customer_id']);   ?> </td>
+      <td> <?php echo htmlspecialchars((string) $info['staff_id']);    ?> </td>
+      <td> <?php echo htmlspecialchars((string) $info['product_id']);   ?> </td>
+      <td> <?php echo htmlspecialchars((string) $info['order_product_quantity']);    ?> </td>
+      <td> <?php echo htmlspecialchars((string) $info['order_total_price']);    ?> </td>
+      <td> <?php echo htmlspecialchars((string) $info['order_payment_method']);    ?> </td>
+      <td> <?php echo htmlspecialchars((string) $info['order_date']);    ?> </td>
     </tr>
   <?php
   }
