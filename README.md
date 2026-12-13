@@ -6,8 +6,6 @@ Shop staff use four plain web pages to add customers, place orders, search the p
 
 <img width="1680" alt="Plug-Ins screenshot" src="https://github.com/shadowisf/Plug-insDatabase/assets/97739695/b204619e-1b44-4db9-81b0-1c1c98451eb6">
 
----
-
 ## Pages
 
 | Page                   | What it's for                                                                                                                               |
@@ -18,8 +16,6 @@ Shop staff use four plain web pages to add customers, place orders, search the p
 | `search_order.php`     | Daily report: every order placed on a given date (`YYYY-MM-DD`). Results are shown by `display_order.php`.                                  |
 
 There is no login and no navigation between pages: open each one by its address.
-
----
 
 ## Tech stack
 
@@ -68,8 +64,6 @@ PlugIns/
 - The emirate list on `index_customer.php` doesn't match the `emirate` table for IDs 3 to 6. The form has 3 Ras Al Khaimah, 4 Abu Dhabi, 5 Ajman, 6 Umm Al Quwain; the database has 3 Abu Dhabi, 4 Ajman, 5 Umm Al Quwain, 6 Ras Al Khaimah.
 - `contact_number` holds at most 13 characters, so type the number without dashes (for example `+971501234567`), even though the form suggests `+971-XX-XXXXXXX`.
 - The order total is typed in by hand, not worked out from the product price.
-
----
 
 ## Running it locally
 
